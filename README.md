@@ -1,36 +1,191 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# AI Routing System (LLM → MCP Router → Tools → English Output)
 
-## Getting Started
+A complete natural-language → LLM router → MCP tool executor → English output pipeline.
 
-First, run the development server:
+This project provides a single API endpoint that accepts natural-language input, determines intent, routes the request to the correct tool (Database, Weather, or None), and returns a clean English response.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+---
+
+## 📁 Project Structure
+
+```
+AI-Routing-System/
+│
+├── app/
+│   ├── api/
+│   │   └── ai-route/
+│   │       └── route.js          # Main API endpoint (POST only)
+│   │
+│   ├── components/
+│   │   └── QueryForm.jsx         # Client component (form + fetch)
+│   │
+│   ├── globals.css               # Global styling
+│   ├── layout.jsx                # Root layout (SSR)
+│   └── page.jsx                  # Homepage (SSR)
+│
+├── lib/
+│   ├── db.js                     # MySQL connection (mysql2/promise)
+│   ├── mcpRouter.js              # Router → selects correct tool
+│   └── mockLLM.js                # LLM simulator (routing logic)
+│
+├── tools/
+│   ├── database.js               # Mock Database Tool
+│   └── weather.js                # Mock Weather Tool
+│
+├── seed/
+│   └── seeds.sql                 # DB schema + seed data
+│
+├── public/                       # Static assets
+│
+├── .env                          # Credentials + API keys
+├── jsconfig.json                 # Path aliases
+├── eslint.config.mjs             # ESLint configuration
+└── package.json
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+---
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+## 🧩 Tech Stack Used
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### **Frontend**
+- Next.js (Server & Client Components)
+- JavaScript
+- Tailwind CSS
 
-## Learn More
+### **Backend**
+- Next.js API Routes
+- Node.js
+- MySQL (via mysql2/promise)
 
-To learn more about Next.js, take a look at the following resources:
+### **Tools & Integrations**
+- OpenWeather API  
+- Custom MCP Router  
+- Mock LLM Router  
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+---
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+# Getting Started
 
-## Deploy on Vercel
+Follow the steps below to set up and run the project.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+---
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## 📥 Clone the Repository
+```bash
+git clone <your-repo-url>
+cd <your-project-folder>
+```
+
+---
+
+## 🗄️ Database Setup
+Run the SQL file:
+```bash
+seed/seeds.sql
+```
+
+---
+
+## ⚙️ Environment Variables
+Create a `.env` file and add:
+
+```env
+PORT=3000
+
+# MySQL Connection
+MYSQL_HOST=localhost
+MYSQL_USER=your_user
+MYSQL_PASSWORD=your_password
+MYSQL_DATABASE=your_db
+
+# OpenWeatherMap API Key
+OPENWEATHER_API_KEY=your_api_key
+```
+
+---
+
+## 📦 Install Dependencies
+```bash
+npm install
+```
+
+---
+
+## 🏗️ Build the Project
+```bash
+npm run build
+```
+
+---
+
+## 🚀 Start the Server
+```bash
+npm start
+```
+
+---
+
+# 📡 API Endpoint
+
+### **POST /api/ai-route**
+
+#### **Request Body**
+```json
+{
+  "query": "your question"
+}
+```
+
+#### **Response**
+```json
+{
+  "result": "English output"
+}
+```
+
+---
+
+# 🏗️ Architecture Diagram
+
+```
+User → LLM Router → MCP Router → Tools → Response
+```
+
+---
+
+# 🧪 Example Queries
+
+### **1. Weather Example**
+```
+Query: “Tell me the weather in San Francisco?”
+→ MCP Router selects: Weather Tool
+Answer: “The weather in San Francisco is 8°C with overcast clouds.”
+```
+
+### **2. Database Example**
+```
+Query: “How many employees joined last month?”
+→ MCP Router selects: Database Tool
+Answer: “2 employees joined last month.”
+```
+
+### **3. No Tool (Default Response)**
+```
+Query: “Explain how your system works”
+→ No tool selected (default)
+Answer: “I don’t have enough information to answer that.”
+```
+
+---
+
+# 👤 Author
+
+**Developed by: Shivam Nad**
+
+---
+
+## ✔️ You're all set!
+
+Your app will run at:  
+**http://localhost:3000**
+
