@@ -1,6 +1,6 @@
 # AI Routing System (LLM → MCP Router → Tools → English Output)
 
-A complete natural-language → LLM router → MCP tool executor → English output pipeline.
+A complete natural-language -> LLM router -> MCP tool executor -> English output pipeline.
 
 This project provides a single API endpoint that accepts natural-language input, determines intent, routes the request to the correct tool (Database, Weather, or None), and returns a clean English response.
 
@@ -125,6 +125,51 @@ npm start
 
 ---
 
+# 🐳 Run With Docker (Recommended)
+
+This project includes a **Docker + Docker Compose** setup for easy deployment.
+
+---
+
+## **1. Update `docker-compose.yml`**
+
+Add or replace the following environment variable:
+
+```yaml
+environment:
+  - OPENWEATHER_API_KEY=your_api_key
+```
+
+You may also configure MySQL credentials if needed.
+
+---
+
+## **2. Start Using Docker**
+
+Run the following command:
+
+```bash
+docker compose up --build
+```
+
+This will:
+- Build the Next.js app  
+- Start the API server  
+- Start the MySQL container  
+- Automatically link containers together  
+
+---
+
+## **3. You're all set!**
+
+The application will be available at:
+
+👉 **http://localhost:3000**
+
+MySQL will run inside Docker with persistent storage.
+
+---
+
 # 📡 API Endpoint
 
 ### **POST /api/ai-route**
@@ -148,7 +193,7 @@ npm start
 # 🏗️ Architecture Diagram
 
 ```
-User → LLM Router → MCP Router → Tools → Response
+User -> LLM Router -> MCP Router -> Tools -> Response
 ```
 
 ---
@@ -185,7 +230,4 @@ Answer: “I don’t have enough information to answer that.”
 ---
 
 ## ✔️ You're all set!
-
-Your app will run at:  
-**http://localhost:3000**
 

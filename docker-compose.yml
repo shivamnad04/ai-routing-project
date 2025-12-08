@@ -1,0 +1,39 @@
+version: "3.8"
+
+services:
+  mysql-next-app:
+    image: shivamnamd04/mysql-next-app:latest
+    container_name: mysql-next-app
+    ports:
+      - "3307:3306"
+    networks:
+      - app-network
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: ai_routing
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-proot"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  next-app:
+    image: shivamnamd04/next-app:latest
+    container_name: next-app
+    depends_on:
+      mysql-next-app:
+        condition: service_healthy
+    environment:
+      MYSQL_HOST: mysql-next-app
+      MYSQL_USER: root
+      MYSQL_PASSWORD: root
+      MYSQL_DATABASE: ai_routing
+      OPENWEATHER_API_KEY: "your_openweather_api_key"
+    ports:
+      - "3000:3000"
+    networks:
+      - app-network
+
+networks:
+  app-network:
+    driver: bridge

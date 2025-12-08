@@ -13,10 +13,10 @@ export async function POST(req) {
       );
     }
 
-    // Step 1: Ask LLM → get routing instructions
+    // Step 1: Ask LLM -> get routing instructions
     const instruction = await askLLMForRouting(query);
 
-    // Step 2: MCP Router → execute tool & get English answer
+    // Step 2: MCP Router -> execute tool & get English answer
     const english = await route(instruction);
 
     // Step 3: Return ONLY clean English result
